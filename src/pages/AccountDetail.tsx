@@ -141,10 +141,13 @@ const AccountDetail = () => {
         <div>
           <h2 className="text-xl font-semibold text-foreground mb-4">Ações Rápidas</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <Card className="p-6 hover:bg-card-hover transition-colors cursor-pointer">
+            <Card 
+              className="p-6 hover:bg-card-hover transition-colors cursor-pointer"
+              onClick={() => navigate("/pix")}
+            >
               <div className="flex flex-col items-center text-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
-                  <Send className="w-6 h-6 text-primary" />
+                <div className="w-12 h-12 rounded-full bg-foreground flex items-center justify-center">
+                  <Send className="w-6 h-6 text-background" />
                 </div>
                 <div>
                   <p className="font-medium text-foreground">Pagar</p>
@@ -153,10 +156,13 @@ const AccountDetail = () => {
               </div>
             </Card>
 
-            <Card className="p-6 hover:bg-card-hover transition-colors cursor-pointer">
+            <Card 
+              className="p-6 hover:bg-card-hover transition-colors cursor-pointer"
+              onClick={() => navigate("/pix/receber")}
+            >
               <div className="flex flex-col items-center text-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-success/20 flex items-center justify-center">
-                  <Download className="w-6 h-6 text-success" />
+                <div className="w-12 h-12 rounded-full bg-foreground flex items-center justify-center">
+                  <Download className="w-6 h-6 text-background" />
                 </div>
                 <div>
                   <p className="font-medium text-foreground">Receber</p>
@@ -167,8 +173,8 @@ const AccountDetail = () => {
 
             <Card className="p-6 hover:bg-card-hover transition-colors cursor-pointer">
               <div className="flex flex-col items-center text-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-warning/20 flex items-center justify-center">
-                  <FileText className="w-6 h-6 text-warning" />
+                <div className="w-12 h-12 rounded-full bg-foreground flex items-center justify-center">
+                  <FileText className="w-6 h-6 text-background" />
                 </div>
                 <div>
                   <p className="font-medium text-foreground">Boleto</p>
@@ -179,8 +185,8 @@ const AccountDetail = () => {
 
             <Card className="p-6 hover:bg-card-hover transition-colors cursor-pointer">
               <div className="flex flex-col items-center text-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-accent flex items-center justify-center">
-                  <CreditCard className="w-6 h-6 text-foreground" />
+                <div className="w-12 h-12 rounded-full bg-foreground flex items-center justify-center">
+                  <CreditCard className="w-6 h-6 text-background" />
                 </div>
                 <div>
                   <p className="font-medium text-foreground">Cartão</p>
