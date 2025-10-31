@@ -20,6 +20,7 @@ const navigation = [
     subItems: [
       { name: "Contas", href: "/" },
       { name: "Extratos", href: "/extratos" },
+      { name: "Transferências", href: "/transferencias" },
     ]
   },
   { name: "Gateway", href: "/gateway", icon: ArrowLeftRight },
