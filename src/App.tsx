@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import AccountDetail from "./pages/AccountDetail";
 import Extratos from "./pages/Extratos";
 import Transferencias from "./pages/Transferencias";
+import Boletos from "./pages/Boletos";
 import PixArea from "./pages/PixArea";
 import PixSend from "./pages/PixSend";
 import PixReceive from "./pages/PixReceive";
@@ -27,6 +28,7 @@ const App = () => (
           <Route path="/account/:id" element={<AccountDetail />} />
           <Route path="/extratos" element={<Extratos />} />
           <Route path="/transferencias" element={<Transferencias />} />
+          <Route path="/boletos" element={<Boletos />} />
           <Route path="/pix" element={<PixArea />} />
           <Route path="/pix/enviar" element={<PixSend />} />
           <Route path="/pix/receber" element={<PixReceive />} />
