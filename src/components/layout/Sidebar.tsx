@@ -22,6 +22,7 @@ const navigation = [
       { name: "Extratos", href: "/extratos" },
       { name: "Transferências", href: "/transferencias" },
       { name: "Boletos", href: "/boletos" },
+      { name: "Cartões", href: "/cartoes" },
     ]
   },
   { name: "Gateway", href: "/gateway", icon: ArrowLeftRight },
