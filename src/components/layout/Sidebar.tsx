@@ -6,19 +6,39 @@ import {
   Building2, 
   Settings, 
   HelpCircle,
-  Wallet
+  Wallet,
+  ChevronDown,
+  ChevronRight
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useState } from "react";
 
 const navigation = [
-  { name: "Internet Banking", href: "/", icon: Wallet, current: true },
-  { name: "Gateway", href: "/gateway", icon: ArrowLeftRight, current: false },
-  { name: "Bank", href: "/bank", icon: Building2, current: false },
-  { name: "Configurações", href: "/settings", icon: Settings, current: false },
-  { name: "Suporte", href: "/support", icon: HelpCircle, current: false },
+  { 
+    name: "Internet Banking", 
+    icon: Wallet, 
+    subItems: [
+      { name: "Contas", href: "/" },
+      { name: "Extratos", href: "/extratos" },
+    ]
+  },
+  { name: "Gateway", href: "/gateway", icon: ArrowLeftRight },
+  { name: "Bank", href: "/bank", icon: Building2 },
+  { name: "Configurações", href: "/settings", icon: Settings },
+  { name: "Suporte", href: "/support", icon: HelpCircle },
 ];
 
 export const Sidebar = () => {
+  const [openMenus, setOpenMenus] = useState<string[]>(["Internet Banking"]);
+
+  const toggleMenu = (name: string) => {
+    setOpenMenus(prev => 
+      prev.includes(name) 
+        ? prev.filter(item => item !== name)
+        : [...prev, name]
+    );
+  };
+
   return (
     <aside className="w-64 bg-sidebar border-r border-sidebar-border flex flex-col">
       <div className="h-16 flex items-center px-6 border-b border-sidebar-border">
@@ -35,22 +55,66 @@ export const Sidebar = () => {
 
       <nav className="flex-1 px-3 py-6 space-y-1">
         {navigation.map((item) => (
-          <NavLink
-            key={item.name}
-            to={item.href}
-            end
-            className={({ isActive }) =>
-              cn(
-                "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200",
-                isActive
-                  ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-sm"
-                  : "text-muted-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
-              )
-            }
-          >
-            <item.icon className="w-5 h-5" />
-            {item.name}
-          </NavLink>
+          <div key={item.name}>
+            {item.subItems ? (
+              <>
+                <button
+                  onClick={() => toggleMenu(item.name)}
+                  className={cn(
+                    "w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200",
+                    "text-muted-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
+                  )}
+                >
+                  <div className="flex items-center gap-3">
+                    <item.icon className="w-5 h-5" />
+                    {item.name}
+                  </div>
+                  {openMenus.includes(item.name) ? (
+                    <ChevronDown className="w-4 h-4" />
+                  ) : (
+                    <ChevronRight className="w-4 h-4" />
+                  )}
+                </button>
+                {openMenus.includes(item.name) && (
+                  <div className="ml-4 mt-1 space-y-1">
+                    {item.subItems.map((subItem) => (
+                      <NavLink
+                        key={subItem.name}
+                        to={subItem.href}
+                        end
+                        className={({ isActive }) =>
+                          cn(
+                            "flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all duration-200",
+                            isActive
+                              ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                              : "text-muted-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
+                          )
+                        }
+                      >
+                        {subItem.name}
+                      </NavLink>
+                    ))}
+                  </div>
+                )}
+              </>
+            ) : (
+              <NavLink
+                to={item.href!}
+                end
+                className={({ isActive }) =>
+                  cn(
+                    "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200",
+                    isActive
+                      ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-sm"
+                      : "text-muted-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
+                  )
+                }
+              >
+                <item.icon className="w-5 h-5" />
+                {item.name}
+              </NavLink>
+            )}
+          </div>
         ))}
       </nav>
 
