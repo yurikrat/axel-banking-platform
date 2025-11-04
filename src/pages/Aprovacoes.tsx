@@ -110,13 +110,13 @@ export default function Aprovacoes() {
   const [activeTab, setActiveTab] = useState("todas");
   const [filters, setFilters] = useState({
     period: "hoje",
-    account: "",
-    type: "",
-    requester: "",
-    status: "",
+    account: "all",
+    type: "all",
+    requester: "all",
+    status: "all",
     minValue: "",
     maxValue: "",
-    risk: ""
+    risk: "all"
   });
 
   // Calculate KPIs
@@ -172,9 +172,9 @@ export default function Aprovacoes() {
     if (activeTab === "aprovadas") filtered = filtered.filter(a => a.status === "approved");
     if (activeTab === "rejeitadas") filtered = filtered.filter(a => a.status === "rejected");
 
-    if (filters.type) filtered = filtered.filter(a => a.type === filters.type);
-    if (filters.status) filtered = filtered.filter(a => a.status === filters.status);
-    if (filters.risk) filtered = filtered.filter(a => a.risk === (filters.risk === "true"));
+    if (filters.type && filters.type !== "all") filtered = filtered.filter(a => a.type === filters.type);
+    if (filters.status && filters.status !== "all") filtered = filtered.filter(a => a.status === filters.status);
+    if (filters.risk && filters.risk !== "all") filtered = filtered.filter(a => a.risk === (filters.risk === "true"));
 
     return filtered;
   };
@@ -276,7 +276,7 @@ export default function Aprovacoes() {
                       <SelectValue placeholder="Todos" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">Todos</SelectItem>
+                      <SelectItem value="all">Todos</SelectItem>
                       <SelectItem value="PIX Interno">PIX Interno</SelectItem>
                       <SelectItem value="PIX Terceiros">PIX Terceiros</SelectItem>
                       <SelectItem value="Agendamento">Agendamento</SelectItem>
@@ -292,7 +292,7 @@ export default function Aprovacoes() {
                       <SelectValue placeholder="Todos" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">Todos</SelectItem>
+                      <SelectItem value="all">Todos</SelectItem>
                       <SelectItem value="pending">Pendente</SelectItem>
                       <SelectItem value="overdue">SLA Vencido</SelectItem>
                       <SelectItem value="approved">Aprovado</SelectItem>
@@ -308,7 +308,7 @@ export default function Aprovacoes() {
                       <SelectValue placeholder="Todos" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">Todos</SelectItem>
+                      <SelectItem value="all">Todos</SelectItem>
                       <SelectItem value="true">Com risco</SelectItem>
                       <SelectItem value="false">Sem risco</SelectItem>
                     </SelectContent>
@@ -318,7 +318,7 @@ export default function Aprovacoes() {
 
               <div className="flex gap-2 mt-4">
                 <Button variant="outline" size="sm" onClick={() => setFilters({
-                  period: "hoje", account: "", type: "", requester: "", status: "", minValue: "", maxValue: "", risk: ""
+                  period: "hoje", account: "all", type: "all", requester: "all", status: "all", minValue: "", maxValue: "", risk: "all"
                 })}>
                   Limpar filtros
                 </Button>
