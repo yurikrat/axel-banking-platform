@@ -27,6 +27,7 @@ const navigation = [
       { name: "Limites & Políticas", href: "/limites-politicas" },
       { name: "Favorecidos & Agenda", href: "/favorecidos-agenda" },
       { name: "BI Financeiro", href: "/bi-financeiro" },
+      { name: "Auditoria & Logs", href: "/auditoria-logs" },
     ]
   },
   { name: "Gateway", href: "/gateway", icon: ArrowLeftRight },
