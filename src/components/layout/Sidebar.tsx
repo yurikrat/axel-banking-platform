@@ -26,6 +26,7 @@ const navigation = [
       { name: "Cartões", href: "/cartoes" },
       { name: "Limites & Políticas", href: "/limites-politicas" },
       { name: "Favorecidos & Agenda", href: "/favorecidos-agenda" },
+      { name: "Compliance", href: "/compliance" },
       { name: "BI Financeiro", href: "/bi-financeiro" },
       { name: "Auditoria & Logs", href: "/auditoria-logs" },
     ]

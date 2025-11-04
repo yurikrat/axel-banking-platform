@@ -12,6 +12,7 @@ import Boletos from "./pages/Boletos";
 import Cartoes from "./pages/Cartoes";
 import LimitesPoliticas from "./pages/LimitesPoliticas";
 import FavorecidosAgenda from "./pages/FavorecidosAgenda";
+import Compliance from "./pages/Compliance";
 import BIFinanceiro from "./pages/BIFinanceiro";
 import AuditoriaLogs from "./pages/AuditoriaLogs";
 import PixArea from "./pages/PixArea";
@@ -39,6 +40,7 @@ const App = () => (
           <Route path="/cartoes" element={<Cartoes />} />
           <Route path="/limites-politicas" element={<LimitesPoliticas />} />
           <Route path="/favorecidos-agenda" element={<FavorecidosAgenda />} />
+          <Route path="/compliance" element={<Compliance />} />
           <Route path="/bi-financeiro" element={<BIFinanceiro />} />
           <Route path="/auditoria-logs" element={<AuditoriaLogs />} />
           <Route path="/pix" element={<PixArea />} />
