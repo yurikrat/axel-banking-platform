@@ -25,6 +25,7 @@ const navigation = [
       { name: "Boletos", href: "/boletos" },
       { name: "Cartões", href: "/cartoes" },
       { name: "Limites & Políticas", href: "/limites-politicas" },
+      { name: "Favorecidos & Agenda", href: "/favorecidos-agenda" },
     ]
   },
   { name: "Gateway", href: "/gateway", icon: ArrowLeftRight },
