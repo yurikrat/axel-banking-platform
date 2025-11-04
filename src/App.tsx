@@ -8,7 +8,6 @@ import AccountDetail from "./pages/AccountDetail";
 import Extratos from "./pages/Extratos";
 import Transferencias from "./pages/Transferencias";
 import Aprovacoes from "./pages/Aprovacoes";
-import FavorecidosAgenda from "./pages/FavorecidosAgenda";
 import Boletos from "./pages/Boletos";
 import Cartoes from "./pages/Cartoes";
 import LimitesPoliticas from "./pages/LimitesPoliticas";
@@ -33,7 +32,6 @@ const App = () => (
           <Route path="/extratos" element={<Extratos />} />
           <Route path="/transferencias" element={<Transferencias />} />
           <Route path="/aprovacoes" element={<Aprovacoes />} />
-          <Route path="/favorecidos-agenda" element={<FavorecidosAgenda />} />
           <Route path="/boletos" element={<Boletos />} />
           <Route path="/cartoes" element={<Cartoes />} />
           <Route path="/limites-politicas" element={<LimitesPoliticas />} />

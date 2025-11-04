@@ -15,18 +15,6 @@ import { CheckCircle2, XCircle, Clock, AlertTriangle, Eye, FileText, Download, M
 import { toast } from "sonner";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
-// Regras de alçada
-const alcadaRules = [
-  { max: 10000, levels: 1, approvers: ["Gestor Marketing"], description: "Até R$10k: 1 aprovação (Gestor Marketing)" },
-  { max: 100000, levels: 2, approvers: ["Gestor Marketing", "CFO"], description: "R$10k-R$100k: 2 aprovações (Gestor + CFO)" },
-  { max: Infinity, levels: 3, approvers: ["Gestor Marketing", "CFO", "CEO"], description: ">R$100k: 3 aprovações (Gestor + CFO + CEO)" }
-];
-
-const getRequiredApprovers = (amount: number) => {
-  const rule = alcadaRules.find(r => amount <= r.max);
-  return rule || alcadaRules[alcadaRules.length - 1];
-};
-
 const mockApprovals = [
   {
     id: "1",
@@ -43,12 +31,7 @@ const mockApprovals = [
     status: "pending",
     policy: "Valor > R$10k fora do horário comercial",
     attachments: 2,
-    risk: true,
-    approvalHistory: [
-      { level: 1, approver: "Carlos Mendes", role: "Gestor Marketing", action: "approved", timestamp: "2024-01-15 14:45", comment: "Campanha aprovada, dentro do orçamento." }
-    ],
-    currentLevel: 2,
-    requiredApprovers: ["Gestor Marketing", "CFO"]
+    risk: true
   },
   {
     id: "2",
@@ -65,10 +48,7 @@ const mockApprovals = [
     status: "pending",
     policy: "Transferência entre contas",
     attachments: 0,
-    risk: false,
-    approvalHistory: [],
-    currentLevel: 1,
-    requiredApprovers: ["Gestor Marketing"]
+    risk: false
   },
   {
     id: "3",
@@ -78,20 +58,14 @@ const mockApprovals = [
     accountFrom: "Conta Marketing",
     accountTo: "Agência ABC S.A.",
     type: "PIX Terceiros",
-    amount: 125000,
-    justification: "Pagamento serviços de mídia - campanha nacional",
+    amount: 25000,
+    justification: "Pagamento serviços de mídia",
     requiredLevel: "Nível 3",
     slaRemaining: "Vencido (1h)",
     status: "overdue",
-    policy: "Valor > R$100k requer aprovação N3",
+    policy: "Valor > R$20k requer aprovação N3",
     attachments: 3,
-    risk: true,
-    approvalHistory: [
-      { level: 1, approver: "Carlos Mendes", role: "Gestor Marketing", action: "approved", timestamp: "2024-01-15 10:35", comment: "Campanha estratégica aprovada." },
-      { level: 2, approver: "Ana Paula", role: "CFO", action: "approved", timestamp: "2024-01-15 11:20", comment: "Orçamento disponível, aprovado." }
-    ],
-    currentLevel: 3,
-    requiredApprovers: ["Gestor Marketing", "CFO", "CEO"]
+    risk: true
   },
   {
     id: "4",
@@ -108,12 +82,7 @@ const mockApprovals = [
     status: "approved",
     policy: "Agendamento recorrente",
     attachments: 1,
-    risk: false,
-    approvalHistory: [
-      { level: 1, approver: "Carlos Mendes", role: "Gestor Marketing", action: "approved", timestamp: "2024-01-15 09:15", comment: "Fornecedor recorrente, aprovado." }
-    ],
-    currentLevel: 1,
-    requiredApprovers: ["Gestor Marketing"]
+    risk: false
   },
   {
     id: "5",
@@ -130,12 +99,7 @@ const mockApprovals = [
     status: "rejected",
     policy: "Favorecido não cadastrado",
     attachments: 0,
-    risk: true,
-    approvalHistory: [
-      { level: 1, approver: "Carlos Mendes", role: "Gestor Marketing", action: "rejected", timestamp: "2024-01-14 17:00", comment: "Favorecido não cadastrado. Solicitar cadastro antes de nova tentativa." }
-    ],
-    currentLevel: 1,
-    requiredApprovers: ["Gestor Marketing", "CFO"]
+    risk: true
   }
 ];
 
@@ -144,8 +108,6 @@ export default function Aprovacoes() {
   const [isDetailOpen, setIsDetailOpen] = useState(false);
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
   const [activeTab, setActiveTab] = useState("todas");
-  const [decisionComment, setDecisionComment] = useState("");
-  const [adjustmentRequest, setAdjustmentRequest] = useState("");
   const [filters, setFilters] = useState({
     period: "hoje",
     account: "all",
@@ -184,37 +146,12 @@ export default function Aprovacoes() {
   };
 
   const handleApprove = (id: string) => {
-    if (!decisionComment.trim()) {
-      toast.error("Adicione um comentário sobre sua decisão");
-      return;
-    }
-    toast.success("Transação aprovada - avançando para próximo nível");
-    setDecisionComment("");
+    toast.success("Transação aprovada com sucesso");
     setIsDetailOpen(false);
   };
 
   const handleReject = (id: string) => {
-    if (!decisionComment.trim()) {
-      toast.error("Motivo da rejeição é obrigatório");
-      return;
-    }
     toast.error("Transação rejeitada");
-    setDecisionComment("");
-    setIsDetailOpen(false);
-  };
-
-  const handleRequestAdjustment = (id: string) => {
-    if (!adjustmentRequest.trim()) {
-      toast.error("Descreva os ajustes necessários");
-      return;
-    }
-    toast.info("Solicitação devolvida ao solicitante para ajustes");
-    setAdjustmentRequest("");
-    setIsDetailOpen(false);
-  };
-
-  const handleDelegate = (id: string) => {
-    toast.info("Solicitação delegada para outro aprovador");
     setIsDetailOpen(false);
   };
 
@@ -251,31 +188,6 @@ export default function Aprovacoes() {
           <h1 className="text-3xl font-bold text-foreground mb-2">Aprovações</h1>
           <p className="text-muted-foreground">Visualize e gerencie movimentações com pendência de aprovação.</p>
         </div>
-
-        {/* Regras de Alçada */}
-        <Card className="bg-card border-border">
-          <CardHeader>
-            <CardTitle className="text-base">Regras de Alçada Multi-Nível</CardTitle>
-            <CardDescription>Sistema de autorização por faixas de valor</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              {alcadaRules.map((rule, idx) => (
-                <div key={idx} className="flex items-start gap-3 p-3 rounded-lg bg-accent border border-border">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
-                    <span className="text-sm font-bold text-primary">{rule.levels}</span>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium">{rule.description}</p>
-                    <p className="text-xs text-muted-foreground mt-1">
-                      Aprovadores: {rule.approvers.join(" → ")}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
 
         {/* KPI Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -465,7 +377,6 @@ export default function Aprovacoes() {
                       <TableHead>Tipo</TableHead>
                       <TableHead className="text-right">Valor</TableHead>
                       <TableHead>Alçada</TableHead>
-                      <TableHead>Progresso</TableHead>
                       <TableHead>SLA</TableHead>
                       <TableHead>Status</TableHead>
                       <TableHead className="w-12"></TableHead>
@@ -521,27 +432,6 @@ export default function Aprovacoes() {
                           </TableCell>
                           <TableCell>
                             <Badge variant="secondary">{approval.requiredLevel}</Badge>
-                          </TableCell>
-                          <TableCell>
-                            <div className="flex items-center gap-1">
-                              <span className="text-xs text-muted-foreground">
-                                {approval.currentLevel}/{approval.requiredApprovers.length}
-                              </span>
-                              <div className="flex gap-0.5">
-                                {approval.requiredApprovers.map((_, idx) => (
-                                  <div
-                                    key={idx}
-                                    className={`w-2 h-2 rounded-full ${
-                                      idx < approval.currentLevel
-                                        ? "bg-success"
-                                        : idx === approval.currentLevel
-                                        ? "bg-warning"
-                                        : "bg-muted"
-                                    }`}
-                                  />
-                                ))}
-                              </div>
-                            </div>
                           </TableCell>
                           <TableCell>
                             <span className={approval.status === "overdue" ? "text-destructive font-medium" : "text-muted-foreground"}>
@@ -651,62 +541,6 @@ export default function Aprovacoes() {
                   </CardContent>
                 </Card>
 
-                {/* Workflow Multi-Nível */}
-                <Card className="bg-card border-primary">
-                  <CardHeader>
-                    <CardTitle className="text-base">Workflow de Aprovação Multi-Nível</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-3">
-                      {selectedApproval.requiredApprovers.map((approver, idx) => {
-                        const isCompleted = idx < selectedApproval.currentLevel;
-                        const isCurrent = idx === selectedApproval.currentLevel;
-                        const isPending = idx > selectedApproval.currentLevel;
-
-                        return (
-                          <div
-                            key={idx}
-                            className={`flex items-start gap-3 p-3 rounded-lg border ${
-                              isCompleted
-                                ? "bg-success/10 border-success"
-                                : isCurrent
-                                ? "bg-warning/10 border-warning"
-                                : "bg-muted/30 border-border"
-                            }`}
-                          >
-                            <div
-                              className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center font-bold ${
-                                isCompleted
-                                  ? "bg-success text-white"
-                                  : isCurrent
-                                  ? "bg-warning text-white"
-                                  : "bg-muted text-muted-foreground"
-                              }`}
-                            >
-                              {isCompleted ? <Check className="w-4 h-4" /> : idx + 1}
-                            </div>
-                            <div className="flex-1">
-                              <p className="text-sm font-medium">{approver}</p>
-                              <p className="text-xs text-muted-foreground">
-                                {isCompleted
-                                  ? "Aprovado"
-                                  : isCurrent
-                                  ? "Aguardando aprovação"
-                                  : "Pendente"}
-                              </p>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                    <div className="mt-4 p-3 bg-accent rounded-lg">
-                      <p className="text-xs text-muted-foreground">
-                        <strong>Regra aplicada:</strong> {getRequiredApprovers(selectedApproval.amount).description}
-                      </p>
-                    </div>
-                  </CardContent>
-                </Card>
-
                 {/* Política Acionada */}
                 <Card className="bg-card border-warning">
                   <CardHeader>
@@ -722,52 +556,6 @@ export default function Aprovacoes() {
                     </p>
                   </CardContent>
                 </Card>
-
-                {/* Histórico de Aprovação */}
-                {selectedApproval.approvalHistory.length > 0 && (
-                  <Card className="bg-card border-border">
-                    <CardHeader>
-                      <CardTitle className="text-base">Trilha de Auditoria</CardTitle>
-                      <CardDescription>Histórico completo de aprovações</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="space-y-4">
-                        {selectedApproval.approvalHistory.map((history, idx) => (
-                          <div key={idx} className="flex gap-3 pb-4 border-b border-border last:border-0 last:pb-0">
-                            <div className="flex-shrink-0">
-                              <div
-                                className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                                  history.action === "approved"
-                                    ? "bg-success/20 text-success"
-                                    : "bg-destructive/20 text-destructive"
-                                }`}
-                              >
-                                {history.action === "approved" ? (
-                                  <CheckCircle2 className="w-5 h-5" />
-                                ) : (
-                                  <XCircle className="w-5 h-5" />
-                                )}
-                              </div>
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-start justify-between gap-2">
-                                <div>
-                                  <p className="text-sm font-medium">{history.approver}</p>
-                                  <p className="text-xs text-muted-foreground">{history.role}</p>
-                                </div>
-                                <Badge variant={history.action === "approved" ? "default" : "destructive"}>
-                                  Nível {history.level}
-                                </Badge>
-                              </div>
-                              <p className="text-sm mt-2">{history.comment}</p>
-                              <p className="text-xs text-muted-foreground mt-1">{history.timestamp}</p>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-                )}
 
                 {/* SLA */}
                 <div className="grid grid-cols-2 gap-4">
@@ -799,21 +587,14 @@ export default function Aprovacoes() {
 
                 {/* Actions */}
                 {selectedApproval.status === "pending" || selectedApproval.status === "overdue" ? (
-                  <div className="space-y-4 pt-4 border-t border-border">
+                  <div className="space-y-3 pt-4 border-t border-border">
                     <div className="space-y-2">
-                      <Label htmlFor="decision-note">
-                        Comentário sobre sua decisão <span className="text-destructive">*</span>
-                      </Label>
+                      <Label htmlFor="decision-note">Justificativa da decisão</Label>
                       <Textarea
                         id="decision-note"
-                        placeholder="Adicione um comentário explicando sua decisão (obrigatório)"
+                        placeholder="Adicione um comentário sobre sua decisão (opcional)"
                         className="min-h-[80px]"
-                        value={decisionComment}
-                        onChange={(e) => setDecisionComment(e.target.value)}
                       />
-                      <p className="text-xs text-muted-foreground">
-                        Este comentário será registrado na trilha de auditoria
-                      </p>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
@@ -823,7 +604,7 @@ export default function Aprovacoes() {
                         onClick={() => handleApprove(selectedApproval.id)}
                       >
                         <Check className="w-4 h-4 mr-2" />
-                        Aprovar Nível {selectedApproval.currentLevel}
+                        Aprovar
                       </Button>
                       <Button
                         variant="destructive"
@@ -835,42 +616,16 @@ export default function Aprovacoes() {
                       </Button>
                     </div>
 
-                    <div className="space-y-2">
-                      <Label htmlFor="adjustment-request">Pedir ajuste ao solicitante</Label>
-                      <Textarea
-                        id="adjustment-request"
-                        placeholder="Descreva os ajustes necessários..."
-                        className="min-h-[60px]"
-                        value={adjustmentRequest}
-                        onChange={(e) => setAdjustmentRequest(e.target.value)}
-                      />
-                      <Button
-                        variant="outline"
-                        className="w-full"
-                        onClick={() => handleRequestAdjustment(selectedApproval.id)}
-                      >
+                    <div className="grid grid-cols-2 gap-3">
+                      <Button variant="outline" className="w-full">
                         <RefreshCw className="w-4 h-4 mr-2" />
-                        Solicitar ajustes
+                        Pedir ajuste
+                      </Button>
+                      <Button variant="outline" className="w-full">
+                        <Forward className="w-4 h-4 mr-2" />
+                        Delegar
                       </Button>
                     </div>
-
-                    <Button
-                      variant="outline"
-                      className="w-full"
-                      onClick={() => handleDelegate(selectedApproval.id)}
-                    >
-                      <Forward className="w-4 h-4 mr-2" />
-                      Delegar para outro aprovador
-                    </Button>
-
-                    <Card className="bg-accent/50 border-border">
-                      <CardContent className="py-3">
-                        <p className="text-xs text-muted-foreground">
-                          <strong>Importante:</strong> Todas as ações são registradas com timestamp, IP e 
-                          assinatura digital para auditoria completa. Aprovações podem exigir 2FA.
-                        </p>
-                      </CardContent>
-                    </Card>
                   </div>
                 ) : (
                   <Card className="bg-accent border-border">

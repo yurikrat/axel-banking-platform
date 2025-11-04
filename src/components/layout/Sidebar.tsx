@@ -22,7 +22,6 @@ const navigation = [
       { name: "Extratos", href: "/extratos" },
       { name: "Transferências", href: "/transferencias" },
       { name: "Aprovações", href: "/aprovacoes" },
-      { name: "Favorecidos & Agenda", href: "/favorecidos-agenda" },
       { name: "Boletos", href: "/boletos" },
       { name: "Cartões", href: "/cartoes" },
       { name: "Limites & Políticas", href: "/limites-politicas" },
