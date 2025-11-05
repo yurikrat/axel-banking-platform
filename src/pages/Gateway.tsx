@@ -167,38 +167,7 @@ const Gateway = () => {
 
           {/* Tab Contents */}
           <TabsContent value="todos" className="space-y-4">
-            <Card>
-              <CardHeader>
-                <CardTitle>Todas as Transações</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  {mockTransactions.map((tx) => (
-                    <div key={tx.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-accent/50 transition-colors">
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2">
-                          <span className="font-medium">{tx.id}</span>
-                          <Badge variant={tx.tipo.includes("Entrada") ? "default" : "secondary"}>
-                            {tx.tipo}
-                          </Badge>
-                          <Badge variant="outline">{tx.metodo}</Badge>
-                        </div>
-                        <p className="text-sm text-muted-foreground">{tx.data}</p>
-                        {tx.e2e !== "-" && (
-                          <p className="text-xs text-muted-foreground font-mono">E2E: {tx.e2e.substring(0, 20)}...</p>
-                        )}
-                      </div>
-                      <div className="text-right">
-                        <div className="font-semibold text-lg">{formatValue(tx.valor)}</div>
-                        <Badge variant={tx.status === "Confirmado" ? "default" : "secondary"} className="mt-1">
-                          {tx.status}
-                        </Badge>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+            <p className="text-center text-muted-foreground py-8">Selecione uma aba específica para visualizar as transações</p>
           </TabsContent>
 
           <TabsContent value="entrada" className="space-y-4">
