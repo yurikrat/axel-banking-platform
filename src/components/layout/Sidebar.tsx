@@ -37,6 +37,7 @@ const navigation = [
     subItems: [
       { name: "Home", href: "/gateway" },
       { name: "Documentos", href: "/gateway/documentos" },
+      { name: "Relatórios", href: "/gateway/relatorios" },
     ]
   },
   { name: "Bank", href: "/bank", icon: Building2 },
