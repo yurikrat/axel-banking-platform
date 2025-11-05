@@ -171,33 +171,7 @@ const Gateway = () => {
           </TabsContent>
 
           <TabsContent value="entrada" className="space-y-4">
-            <Card>
-              <CardHeader>
-                <CardTitle>Transações de Entrada</CardTitle>
-                <p className="text-sm text-muted-foreground">Depósitos e recebimentos confirmados</p>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  {mockTransactions.filter(tx => tx.tipo === "Entrada").map((tx) => (
-                    <div key={tx.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-accent/50 transition-colors">
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2">
-                          <span className="font-medium">{tx.id}</span>
-                          <Badge variant="default">{tx.tipo}</Badge>
-                          <Badge variant="outline">{tx.metodo}</Badge>
-                        </div>
-                        <p className="text-sm text-muted-foreground">{tx.data}</p>
-                        <p className="text-xs text-muted-foreground font-mono">E2E: {tx.e2e.substring(0, 20)}...</p>
-                      </div>
-                      <div className="text-right">
-                        <div className="font-semibold text-lg text-green-600">{formatValue(tx.valor)}</div>
-                        <Badge variant="default" className="mt-1">{tx.status}</Badge>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+            <p className="text-center text-muted-foreground py-8">Nenhuma transação de entrada no período</p>
           </TabsContent>
 
           <TabsContent value="saida" className="space-y-4">
@@ -233,48 +207,11 @@ const Gateway = () => {
           </TabsContent>
 
           <TabsContent value="devolucaoEntrada" className="space-y-4">
-            <Card>
-              <CardHeader>
-                <CardTitle>Devoluções de Entrada</CardTitle>
-                <p className="text-sm text-muted-foreground">Refundos e devoluções de recebimentos</p>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  {mockTransactions.filter(tx => tx.tipo === "Devolução Entrada").map((tx) => (
-                    <div key={tx.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-accent/50 transition-colors">
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2">
-                          <span className="font-medium">{tx.id}</span>
-                          <Badge variant="destructive">{tx.tipo}</Badge>
-                          <Badge variant="outline">{tx.metodo}</Badge>
-                        </div>
-                        <p className="text-sm text-muted-foreground">{tx.data}</p>
-                        <p className="text-xs text-muted-foreground font-mono">E2E: {tx.e2e.substring(0, 20)}...</p>
-                      </div>
-                      <div className="text-right">
-                        <div className="font-semibold text-lg text-orange-600">{formatValue(tx.valor)}</div>
-                        <Badge variant="secondary" className="mt-1">{tx.status}</Badge>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                {mockTransactions.filter(tx => tx.tipo === "Devolução Entrada").length === 0 && (
-                  <p className="text-center text-muted-foreground py-8">Nenhuma devolução de entrada no período</p>
-                )}
-              </CardContent>
-            </Card>
+            <p className="text-center text-muted-foreground py-8">Nenhuma devolução de entrada no período</p>
           </TabsContent>
 
           <TabsContent value="devolucaoSaida" className="space-y-4">
-            <Card>
-              <CardHeader>
-                <CardTitle>Devoluções de Saída</CardTitle>
-                <p className="text-sm text-muted-foreground">Estornos de payouts e saques</p>
-              </CardHeader>
-              <CardContent>
-                <p className="text-center text-muted-foreground py-8">Nenhuma devolução de saída no período</p>
-              </CardContent>
-            </Card>
+            <p className="text-center text-muted-foreground py-8">Nenhuma devolução de saída no período</p>
           </TabsContent>
         </Tabs>
       </div>
