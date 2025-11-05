@@ -25,6 +25,12 @@ import PixReceive from "./pages/PixReceive";
 import PixQRCode from "./pages/PixQRCode";
 import PixCopiaCola from "./pages/PixCopiaCola";
 import NotFound from "./pages/NotFound";
+import Bank from "./pages/Bank";
+import BankContas from "./pages/BankContas";
+import BankTransacoes from "./pages/BankTransacoes";
+import BankConciliacao from "./pages/BankConciliacao";
+import BankRelatorios from "./pages/BankRelatorios";
+import BankConfiguracoes from "./pages/BankConfiguracoes";
 
 const queryClient = new QueryClient();
 
@@ -56,6 +62,12 @@ const App = () => (
           <Route path="/pix/receber" element={<PixReceive />} />
           <Route path="/pix/ler-qrcode" element={<PixQRCode />} />
           <Route path="/pix/copia-cola" element={<PixCopiaCola />} />
+          <Route path="/bank" element={<Bank />} />
+          <Route path="/bank/contas" element={<BankContas />} />
+          <Route path="/bank/transacoes" element={<BankTransacoes />} />
+          <Route path="/bank/conciliacao" element={<BankConciliacao />} />
+          <Route path="/bank/relatorios" element={<BankRelatorios />} />
+          <Route path="/bank/configuracoes" element={<BankConfiguracoes />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

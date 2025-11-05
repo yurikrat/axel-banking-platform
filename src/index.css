@@ -1,32 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/* Axel Brand Identity - Design System
+   Cores: Cyan (#00e3FF), Preto (#000000), Branco (#FFFFFF)
+   Tipografia: Space Grotesk
+   Tom: Autoridade + Inovação
 */
 
 @layer base {
   :root {
-    /* Black & White with Blue Accents - Clean Modern Design */
-    --background: 0 0% 7%;
+    /* Axel Brand Colors - Cyan, Black & White */
+    --background: 0 0% 0%;
     --foreground: 0 0% 100%;
 
-    --card: 0 0% 12%;
+    --card: 0 0% 5%;
     --card-foreground: 0 0% 100%;
-    --card-hover: 0 0% 15%;
+    --card-hover: 0 0% 8%;
 
-    --popover: 0 0% 10%;
+    --popover: 0 0% 3%;
     --popover-foreground: 0 0% 100%;
 
-    /* Blue Accent - Primary Actions */
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 100%;
-    --primary-dark: 217 91% 50%;
-    --primary-light: 217 91% 70%;
+    /* Cyan Primary - Axel Brand Color */
+    --primary: 187 100% 50%;
+    --primary-foreground: 0 0% 0%;
+    --primary-dark: 187 100% 40%;
+    --primary-light: 187 100% 60%;
 
-    /* Yellow/Gold for CTAs */
-    --cta: 45 100% 51%;
+    /* CTA Cyan Accent */
+    --cta: 187 100% 50%;
     --cta-foreground: 0 0% 0%;
 
     /* Success Green */
@@ -36,54 +40,55 @@ All colors MUST be HSL.
 
     /* Warnings & Destructive */
     --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
+    --warning-foreground: 0 0% 0%;
     
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
     /* Neutral Tones */
-    --secondary: 0 0% 20%;
+    --secondary: 0 0% 10%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 0 0% 25%;
+    --muted: 0 0% 15%;
     --muted-foreground: 0 0% 60%;
 
-    --accent: 0 0% 18%;
+    --accent: 0 0% 8%;
     --accent-foreground: 0 0% 100%;
 
     /* Borders & Inputs */
-    --border: 0 0% 20%;
-    --input: 0 0% 18%;
-    --ring: 217 91% 60%;
+    --border: 0 0% 15%;
+    --input: 0 0% 10%;
+    --ring: 187 100% 50%;
 
     --radius: 0.75rem;
 
-    /* Sidebar */
-    --sidebar-background: 0 0% 5%;
+    /* Sidebar - Dark with Cyan Accents */
+    --sidebar-background: 0 0% 2%;
     --sidebar-foreground: 0 0% 90%;
-    --sidebar-primary: 217 91% 60%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 12%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 0 0% 15%;
-    --sidebar-ring: 217 91% 60%;
+    --sidebar-primary: 187 100% 50%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 0% 8%;
+    --sidebar-accent-foreground: 187 100% 50%;
+    --sidebar-border: 0 0% 10%;
+    --sidebar-ring: 187 100% 50%;
 
     /* Custom tokens for financial dashboard */
     --balance-positive: 142 76% 36%;
     --balance-negative: 0 84% 60%;
     --balance-neutral: 0 0% 60%;
     
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(217 91% 50%) 100%);
+    /* Gradients - Cyan to Black */
+    --gradient-primary: linear-gradient(135deg, hsl(187 100% 50%) 0%, hsl(187 100% 30%) 100%);
     --gradient-success: linear-gradient(135deg, hsl(142 76% 46%) 0%, hsl(142 76% 36%) 100%);
-    --gradient-cta: linear-gradient(135deg, hsl(45 100% 51%) 0%, hsl(45 100% 45%) 100%);
+    --gradient-cta: linear-gradient(135deg, hsl(187 100% 60%) 0%, hsl(187 100% 40%) 100%);
+    --gradient-axel: linear-gradient(135deg, hsl(187 100% 50%) 0%, hsl(187 100% 70%) 100%);
     
-    /* Shadows */
-    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.5);
-    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.6);
-    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.7);
-    --shadow-glow: 0 0 20px hsl(217 91% 60% / 0.3);
-    --shadow-glow-cta: 0 0 20px hsl(45 100% 51% / 0.4);
+    /* Shadows with Cyan Glow */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.8);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.9);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.9);
+    --shadow-glow: 0 0 20px hsl(187 100% 50% / 0.4);
+    --shadow-glow-cta: 0 0 25px hsl(187 100% 50% / 0.5);
 
     /* Transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -97,5 +102,39 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+  }
+}
+
+/* Axel Brand Pattern - Vertical Bars */
+@layer utilities {
+  .axel-pattern {
+    background-image: repeating-linear-gradient(
+      90deg,
+      hsl(187 100% 50%) 0px,
+      hsl(187 100% 50%) 2px,
+      transparent 2px,
+      transparent 6px,
+      hsl(0 0% 100%) 6px,
+      hsl(0 0% 100%) 8px,
+      transparent 8px,
+      transparent 12px
+    );
+  }
+
+  .axel-glow {
+    box-shadow: 0 0 30px hsl(187 100% 50% / 0.5);
+  }
+
+  .axel-border {
+    border: 1px solid hsl(187 100% 50%);
   }
 }

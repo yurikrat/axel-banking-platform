@@ -1,4 +1,5 @@
 import { NavLink } from "react-router-dom";
+import { AxelLogo, AxelLogoText } from "@/components/AxelLogo";
 import { 
   Home, 
   CreditCard, 
@@ -41,13 +42,24 @@ const navigation = [
       { name: "Provedores", href: "/gateway/provedores" },
     ]
   },
-  { name: "Bank", href: "/bank", icon: Building2 },
+  { 
+    name: "Bank", 
+    icon: Building2,
+    subItems: [
+      { name: "Dashboard", href: "/bank" },
+      { name: "Contas Bancárias", href: "/bank/contas" },
+      { name: "Transações", href: "/bank/transacoes" },
+      { name: "Conciliação", href: "/bank/conciliacao" },
+      { name: "Relatórios", href: "/bank/relatorios" },
+      { name: "Configurações", href: "/bank/configuracoes" },
+    ]
+  },
   { name: "Configurações", href: "/settings", icon: Settings },
   { name: "Suporte", href: "/support", icon: HelpCircle },
 ];
 
 export const Sidebar = () => {
-  const [openMenus, setOpenMenus] = useState<string[]>(["Internet Banking", "Gateway"]);
+  const [openMenus, setOpenMenus] = useState<string[]>(["Internet Banking", "Gateway", "Bank"]);
 
   const toggleMenu = (name: string) => {
     setOpenMenus(prev => 
@@ -61,12 +73,10 @@ export const Sidebar = () => {
     <aside className="w-64 bg-sidebar border-r border-sidebar-border flex flex-col">
       <div className="h-16 flex items-center px-6 border-b border-sidebar-border">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-gradient-primary flex items-center justify-center">
-            <Wallet className="w-5 h-5 text-white" />
-          </div>
+          <AxelLogo className="w-8 h-8" />
           <div>
-            <h1 className="text-sm font-semibold text-sidebar-foreground">BetFinance</h1>
-            <p className="text-xs text-muted-foreground">Plataforma Financeira</p>
+            <AxelLogoText className="text-base text-sidebar-foreground" />
+            <p className="text-xs text-primary">Pagamentos Blockchain</p>
           </div>
         </div>
       </div>
