@@ -16,6 +16,7 @@ import Compliance from "./pages/Compliance";
 import BIFinanceiro from "./pages/BIFinanceiro";
 import AuditoriaLogs from "./pages/AuditoriaLogs";
 import Gateway from "./pages/Gateway";
+import GatewayDocumentos from "./pages/GatewayDocumentos";
 import PixArea from "./pages/PixArea";
 import PixSend from "./pages/PixSend";
 import PixReceive from "./pages/PixReceive";
@@ -45,6 +46,7 @@ const App = () => (
           <Route path="/bi-financeiro" element={<BIFinanceiro />} />
           <Route path="/auditoria-logs" element={<AuditoriaLogs />} />
           <Route path="/gateway" element={<Gateway />} />
+          <Route path="/gateway/documentos" element={<GatewayDocumentos />} />
           <Route path="/pix" element={<PixArea />} />
           <Route path="/pix/enviar" element={<PixSend />} />
           <Route path="/pix/receber" element={<PixReceive />} />

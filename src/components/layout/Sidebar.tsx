@@ -31,14 +31,21 @@ const navigation = [
       { name: "Auditoria & Logs", href: "/auditoria-logs" },
     ]
   },
-  { name: "Gateway", href: "/gateway", icon: ArrowLeftRight },
+  { 
+    name: "Gateway", 
+    icon: ArrowLeftRight,
+    subItems: [
+      { name: "Home", href: "/gateway" },
+      { name: "Documentos", href: "/gateway/documentos" },
+    ]
+  },
   { name: "Bank", href: "/bank", icon: Building2 },
   { name: "Configurações", href: "/settings", icon: Settings },
   { name: "Suporte", href: "/support", icon: HelpCircle },
 ];
 
 export const Sidebar = () => {
-  const [openMenus, setOpenMenus] = useState<string[]>(["Internet Banking"]);
+  const [openMenus, setOpenMenus] = useState<string[]>(["Internet Banking", "Gateway"]);
 
   const toggleMenu = (name: string) => {
     setOpenMenus(prev => 
