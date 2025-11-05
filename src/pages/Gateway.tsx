@@ -175,35 +175,7 @@ const Gateway = () => {
           </TabsContent>
 
           <TabsContent value="saida" className="space-y-4">
-            <Card>
-              <CardHeader>
-                <CardTitle>Transações de Saída</CardTitle>
-                <p className="text-sm text-muted-foreground">Payouts e saques confirmados</p>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  {mockTransactions.filter(tx => tx.tipo === "Saída").map((tx) => (
-                    <div key={tx.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-accent/50 transition-colors">
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2">
-                          <span className="font-medium">{tx.id}</span>
-                          <Badge variant="secondary">{tx.tipo}</Badge>
-                          <Badge variant="outline">{tx.metodo}</Badge>
-                        </div>
-                        <p className="text-sm text-muted-foreground">{tx.data}</p>
-                        {tx.e2e !== "-" && (
-                          <p className="text-xs text-muted-foreground font-mono">E2E: {tx.e2e.substring(0, 20)}...</p>
-                        )}
-                      </div>
-                      <div className="text-right">
-                        <div className="font-semibold text-lg text-red-600">{formatValue(tx.valor)}</div>
-                        <Badge variant="secondary" className="mt-1">{tx.status}</Badge>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+            <p className="text-center text-muted-foreground py-8">Nenhuma transação de saída no período</p>
           </TabsContent>
 
           <TabsContent value="devolucaoEntrada" className="space-y-4">
