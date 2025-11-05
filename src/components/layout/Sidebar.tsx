@@ -38,6 +38,7 @@ const navigation = [
       { name: "Home", href: "/gateway" },
       { name: "Documentos", href: "/gateway/documentos" },
       { name: "Relatórios", href: "/gateway/relatorios" },
+      { name: "Provedores", href: "/gateway/provedores" },
     ]
   },
   { name: "Bank", href: "/bank", icon: Building2 },
