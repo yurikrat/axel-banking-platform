@@ -165,37 +165,6 @@ const Gateway = () => {
             </Card>
           </div>
 
-          {/* Quick Actions */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Ações Rápidas</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="flex flex-wrap gap-3">
-                <Button variant="default">
-                  <Send className="mr-2 h-4 w-4" />
-                  Enviar
-                </Button>
-                <Button variant="default">
-                  <Download className="mr-2 h-4 w-4" />
-                  Receber
-                </Button>
-                <Button variant="outline">
-                  <FileText className="mr-2 h-4 w-4" />
-                  Abrir Conciliação
-                </Button>
-                <Button variant="outline">
-                  <Pause className="mr-2 h-4 w-4" />
-                  Pausar Provedor
-                </Button>
-                <Button variant="outline">
-                  <Download className="mr-2 h-4 w-4" />
-                  Exportar CSV/XLSX
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-
           {/* Tab Contents */}
           <TabsContent value="todos" className="space-y-4">
             <Card>
